@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - My Hometown</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: url('./images/home\(dowlat-villas-palace\).jpeg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Horizontal navbar */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(255,255,255,0.7);
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .navbar a {
+            text-decoration: none;
+            background-color: white;
+            color: #0077b6;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .navbar a:hover {
+            background-color: #0077b6;
+            color: white;
+        }
+
+        /* Contact form container */
+        .contact-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+        .contact-card h1 {
+            text-align: center;
+            color: #0077b6;
+            margin-bottom: 20px;
+        }
+        form label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        form input:focus, form textarea:focus {
+            border: 1px solid #0077b6;
+            outline: none;
+        }
+        form button {
+            width: 100%;
+            background-color: #0077b6;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+        form button:hover {
+            background-color: #005f8d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="about.html">About</a>
+        <a href="history.html">History</a>
+        <a href="places.html">Places</a>
+        <a href="food.html">Food</a>
+        <a href="culture.html">Culture</a>
+        <a href="transport.html">Transport</a>
+        <a href="map.html">Map</a>
+        <a href="review.html">Review</a>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-card">
+            <h1>Contact Us</h1>
+            <form>
+                <label>Your Name:</label>
+                <input type="text" name="name" required>
+
+                <label>Your Email:</label>
+                <input type="email" name="email" required>
+
+                <label>Your Message:</label>
+                <textarea name="message" rows="5" required></textarea>
+
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

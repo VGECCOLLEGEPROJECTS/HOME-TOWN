@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Himmatnagar Live News</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('./images/home\(dowlat-villas-palace\).jpeg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      color: #333;
+    }
+
+    /* Overlay for readability */
+    .overlay {
+      background: rgba(255,255,255,0.8);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Navbar styles */
+    .navbar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 20px 10px;
+    }
+
+    .navbar a {
+      background: white;
+      color: #0066cc;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .navbar a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* News container */
+    #news-container {
+      max-width: 900px;
+      margin: 2em auto;
+    }
+
+    .news-item {
+      background: #fff;
+      padding: 1em;
+      margin-bottom: 1em;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .news-item h4 {
+      margin: 0 0 0.5em;
+      font-size: 1.1em;
+    }
+
+    .news-date {
+      color: #888;
+      font-size: 0.85em;
+      margin-bottom: 0.5em;
+    }
+
+    .news-item a {
+      text-decoration: none;
+      color: #0066cc;
+    }
+
+    #loading {
+      text-align: center;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 1em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="overlay">
+  <!-- Navigation menu -->
+  <div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="history.html">History</a>
+    <a href="places.html">Places</a>
+    <a href="food.html">Food</a>
+    <a href="culture.html">Culture</a>
+    <a href="transport.html">Transport</a>
+    <a href="map.html">Map</a>
+    <a href="review.html">Review</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <h2>Himmatnagar Live News Feed</h2>
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+    <!-- ABP News Hindi -->
+    <iframe width="400" height="225" src="https://www.youtube.com/embed/nyd-xznCpJc"
+      title="ABP News Live" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+
+    <!-- TV9 Gujarai Live -->
+    <iframe width="400" height="225" src="https://www.youtube.com/embed/EKN1t4gbU6I"
+      title="TV9 Gujarati Live" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+
+
+    <!-- News24 Live -->
+    <iframe width="400" height="225" src="https://www.youtube.com/embed/tLxxh_MgDiw"
+      title="News24 Live" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+
+
+  </div>
+  <div id="loading">Loading live news...</div>
+  <div id="news-container"></div>
+</div>
+
+<script>
+  const rssUrls = [
+    'https://feeds.bbci.co.uk/news/world/rss.xml',
+    'https://www.sandesh.com/rss',
+    'https://www.gujaratsamachar.com/rss',
+    'https://www.divyabhaskar.co.in/rss'
+  ];
+
+  function fetchNewsFromFeeds() {
+    const apiUrl = (rssUrl) => `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+    let allNews = [];
+
+    Promise.all(
+      rssUrls.map(url =>
+        fetch(apiUrl(url)).then(res => res.json()).catch(err => console.error("Error fetching feed:", err))
+      )
+    ).then(results => {
+      results.forEach(data => {
+        if (data && data.items) {
+          data.items.forEach(item => {
+            allNews.push({
+              title: item.title,
+              link: item.link,
+              pubDate: item.pubDate,
+              contentSnippet: item.contentSnippet
+            });
+          });
+        }
+      });
+
+      allNews.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+      const topNews = allNews.slice(0, 5);
+      renderNews(topNews);
+    }).catch(err => {
+      console.error('Error with fetching news:', err);
+      document.getElementById('loading').innerText = 'Unable to load news right now.';
+    });
+  }
+
+  function renderNews(newsList) {
+    let html = '';
+    newsList.forEach(item => {
+      const date = new Date(item.pubDate).toLocaleString();
+      html += `
+        <div class="news-item">
+          <h4><a href="${item.link}" target="_blank">${item.title}</a></h4>
+          <div class="news-date">${date}</div>
+          <p>${item.contentSnippet || ''}</p>
+        </div>`;
+    });
+
+    document.getElementById('news-container').innerHTML = html;
+    document.getElementById('loading').style.display = 'none';
+  }
+
+  fetchNewsFromFeeds();
+</script>
+    
+</body>
+</html>

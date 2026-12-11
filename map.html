@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Himmatnagar Map</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('./images/home\(dowlat-villas-palace\).jpeg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    header {
+      background-color: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.8em;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .navbar a {
+      text-decoration: none;
+      background-color: white;
+      color: #0077b6;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1em;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .navbar a:hover {
+      background-color: #0077b6;
+      color: white;
+    }
+
+    .map-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    iframe {
+      border: 0;
+      width: 90%;
+      height: 500px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Himmatnagar Location Map
+  </header>
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="news.html">News</a>
+    <a href="about.html">About</a>
+    <a href="history.html">History</a>
+    <a href="places.html">Places</a>
+    <a href="food.html">Food</a>
+    <a href="culture.html">Culture</a>
+    <a href="transport.html">Transport</a>
+    <a href="review.html">Review</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="map-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14806.276010233417!2d72.9558794!3d23.598999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395d348303eafdef%3A0x3c781109ec5ff1bb!2sHimmatnagar%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1719998880000!5m2!1sen!2sin" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+</body>
+</html>

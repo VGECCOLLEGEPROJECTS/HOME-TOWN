@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Places in Himmatnagar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('./images/home\(dowlat-villas-palace\).jpeg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.92);
+      margin: 50px auto;
+      max-width: 1000px;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .header {
+      text-align: center;
+      font-size: 28px;
+      color: #005b9f;
+      margin-bottom: 20px;
+    }
+
+    .places-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .place-button {
+      padding: 12px 20px;
+      background-color: white;
+      color: #0077cc;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .place-button:hover {
+      transform: scale(1.05);
+    }
+
+    .add-button {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: white;
+      color: #0077cc;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .add-button:hover {
+      transform: scale(1.05);
+    }
+
+    .nav {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .nav a {
+      display: inline-block;
+      background-color: white;
+      color: #0077cc;
+      padding: 12px 24px;
+      margin: 10px 5px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .nav a:hover {
+      transform: scale(1.05);
+    }
+
+    #place-info {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #f4faff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    #place-info img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .place-title {
+      font-size: 22px;
+      color: #005b9f;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav">
+    <a href="index.html">Home</a>
+    <a href="news.html">News</a>
+    <a href="about.html">About</a>
+    <a href="history.html">History</a>
+    <a href="food.html">Food</a>
+    <a href="culture.html">Culture</a>
+    <a href="transport.html">Transport</a>
+    <a href="map.html">Map</a>
+    <a href="review.html">Review</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="overlay">
+    <div class="header">Tourist Places in Himmatnagar</div>
+    <div class="places-list">
+      <button class="place-button" onclick="showPlace('khedbrahma')">Khedbrahma Temple</button>
+      <button class="place-button" onclick="showPlace('idar')">Idar Hills</button>
+      <button class="place-button" onclick="showPlace('shamlaji')">Shamlaji Temple</button>
+      <button class="place-button" onclick="showPlace('clocktower')">Himmatnagar Clock Tower</button>
+      <button class="place-button" onclick="showPlace('Forest')">Polo Forest</button>
+      <button class="place-button" onclick="showPlace('Vilas')">Dowlat Vilas Palace</button>
+      <button class="place-button" onclick="showPlace('fossil')">Balasinor Dinosaur Fossil Park</button>
+    </div>
+    <a href="#" class="add-button">Add Place</a>
+
+    <div id="place-info"></div>
+  </div>
+
+  <script>
+    const placeData = {
+      khedbrahma: {
+        title: "Khedbrahma Temple",
+         description: `
+          The Khedbrahma Temple, also known as the Brahma Temple, in Khedbrahma, Gujarat, is a Hindu temple dedicated to Lord Brahma.<br><br>
+          It is known for its intricate carvings, a curvilinear spire (shikhara), and a sanctum (garbhagriha) housing the deity's idol.<br><br>
+          The temple is built in the Nagara style of architecture and is believed to date back to the 8th century, with later additions over time.
+        `,
+        image: ["./images/khedbrahma-1.jpg", "./images/khedbrahma-2.jpg", "./images/khedbrahma-3.jpg", "./images/khedbrahma-4.jpg"]
+      },
+      idar: {
+        title: "Idar Hills",
+        description: `
+          Idar Hills offer a picturesque view with large granite boulders, temples, and trekking opportunities. Great for photography and hiking.<br><br>
+          38 km from Vijaynagar, this former princely state lies hugged by the Aravali mountain range, which gave it protection from various attacks in its history. In addition to some of the larger temples, look out for the signs of worship of smaller idols scattered up the hills. Take the climb up the hill itself, winding through the rocks, as a way to share the sacred space in the lives.<br><br>
+          Idar is also a good base from which to get to other sites such as Himatnagar, pilgrimage site Khedbrahma, Shamlaji, and Dev ni Mori — the archaeological site of an unearthed Buddhist seminary, stupas, and viharas.
+        `,
+        image: ["./images/idar-Fort-1.jpg", "./images/idar-Fort-2.jpg", "./images/idar-Fort-3.jpg", "./images/idar-Fort-4.jpg", "./images/idar-Fort-5.jpg"]
+      },
+      shamlaji: {
+        title: "Shamlaji Temple",
+        description: `
+          <strong>About The Place:</strong><br>
+          The temple of Shamlaji stands on the banks of the river Meshwo, in veneration of Vishnu. The river Meshwo meanders over its rocky bed in the valley immediately below, and the waters of a splendid natural lake, of great beauty, sparkle amid the well-wooded hills.<br><br>
+          Sakshi Gopal or Gadadhar is a black representation of Vishnu worshipped at the Shamlaji Temple. This is one of the rare temples of Lord Krishna in which cow idols are also worshipped, depicting his childhood as a cowherd. For the Vaishnavites, Shamlaji is one of the 154 most important places of pilgrimage in India.<br><br>
+          It is believed that this shrine has existed for at least 500 years. Built of white sandstone and bricks, it has two storeys supported on rows of pillars. It is profusely carved, and episodes from sacred epics of the Ramayana and Mahabharata are engraved on the outer walls. Its beautiful domed ceilings and a traditional north Indian spire over the main shrine add to the magnificence of its open courtyard accompanied by the carving of a life-size elephant.<br><br>
+
+          <strong>Background:</strong><br>
+          There are three very interesting legends behind the creation of this temple:<br><br>
+
+          <strong>1.</strong> According to one, Brahma once embarked on a journey to find out the best tirtha (sacred site) on earth. After seeing a number of places, he came to Shamlaji, which he liked the most and performed penance there for one thousand years. Lord Shiva, who was pleased with him, asked him to perform a yajna (ritual). At the beginning of the yajna, Lord Vishnu manifested himself in the form of Shamlaji, and was enshrined at this place.<br><br>
+
+          <strong>2.</strong> Another legend has it that Vishwakarma, the architect of the Gods, constructed this temple in one night, but as it was morning by the time he completed it, he could not take it with him and had to return, leaving it here.<br><br>
+
+          <strong>3.</strong> According to the third story, an Adivasi found the idol of Shamlaji while ploughing his land. He worshipped it by lighting a lamp every day and was blessed for his faith by having an abundant yield in his farm. Learning of this, a Vaishnava merchant built the temple and installed the idol therein, which was later beautified by the Idar rulers. More recently, a prominent business family further renovated this temple.
+        `,
+        image: ["./images/Shamlaji_Temple-1.jpg", "Shamlaji_Temple-2", "Shamlaji_Temple-3", "Shamlaji_Temple-4", "Shamlaji_Temple-5"]
+      },
+      clocktower: {
+        title: "Himmatnagar Clock Tower",
+        description: `
+          The Himmatnagar Clock Tower is a prominent landmark in the city, acting as a central gathering point and a symbol of the town.<br><br>
+          It is a notable structure, likely built during the British colonial period, and is situated in a location that attracts a large population for social, cultural, political, and economic interactions.<br><br>
+          The tower is a significant part of the town's urban fabric, contributing to the area's identity and serving as a visual focal point.
+        `,
+        image: ["./images/clocktower-1.jpg", "./images/clocktower-2.jpg"]
+      },
+      Forest: {
+        title: "Polo Forest",
+        description: `
+          <strong>General:</strong><br>
+          Tucked away in a forest, there are secrets to be revealed. An ancient city, a gateway to Rajasthan. A hiding place for rulers, concealed from enemies, citizens, angry wives, even from the sun, tucked between sacred hills on the east and west. And the mystery of abandonment, decay. <br><br>
+          Ancient temples, some still performing their pujas deep within this dense jungle, is itself the larger temple, and the trees themselves are the Gods.<br><br>
+          Adivasi settlements, their lives rooted in their connection to the forest, from whom you might learn to listen to the deep hum of the world that envelops these scattered whispers of human constructions.<br><br>
+          Come. Listen. Learn. Know your Self. You may return to your homes, your cities, your roads, but the forest will never leave you.<br><br>
+
+          <strong>Friendly Tips:</strong><br>
+          The fig trees, when loaded with fruits, are good places to look out for the endangered Grey Hornbill and Brown-headed Barbet who come to nibble. Grey Hornbills can also be found at a Banyan tree near the campsite, when it is out with its bright red fruit. On another tree on the other side of the camp look for woodpeckers, and fruit birds and prey birds at the top, especially during a particular half hour in the afternoon (the exact time of which continuously changes).<br><br>
+
+          <strong>Background:</strong><br>
+          The ancient Polo city was built around the river Harnav, an ancient water body spoken of in the Puranas. It is believed to have been established in the 10th century by the Parihar kings of Idar, and was then conquered in the 15th century by the Rathod Rajputs of Marwar. The name is derived from <em>pol</em>, the Marwari word for "gate," signifying its status as a gateway between Gujarat and Rajasthan. It was built between Kalaliyo in the east, the highest peak in the area, and Mamrehchi in the west, considered sacred by the local adivasis. Together they block sunlight for most of the day, which might provide an explanation for the otherwise mysterious abandonment of the ancient city.<br><br>
+          The 400 square km area of dry mixed deciduous forest is most lush between September and December after the monsoon rains when the rivers are full, but at any time of the year it provides a rich wildlife experience. There are more than 450 species of medicinal plants, around 275 of birds, 30 of mammals, and 32 of reptiles. There are bears, panthers, leopards, hyenas, water fowl, raptors, passerines, and flying squirrels (mostly heard, rarely seen), all living under a canopy of diverse plants and trees. During winter, many types of migratory birds occupy the forest; during the rainy season there are wetland birds.<br><br>
+          Until recently, this area was not well-known, and saw very few visitors. The numbers have increased dramatically in the last few years, thanks to a few individuals working to promote its beauty. This increased flow comes with a price, however. It is important to remember, as visitors, to approach each destination and its inhabitants, human or otherwise, humbly, openly, and with the awareness that every interaction, no matter how slight, carries its own impact on the area whether we know it or not.
+        `,
+        image: ["./images/Polo-Forest-0.jpg", "./images/Polo-Forest-1.jpg", "./images/Polo-Forest-2.jpg", "./images/Polo-Forest-3.jpg", "./images/Polo-Forest-4.jpg", "./images/Polo-Forest-5.jpg", "./images/Polo-Forest-6.jpg", "./images/Polo-Forest-7.jpg"]
+      },
+      Vilas: {
+        title: "Dowlat Vilas Palace",
+        description: `
+          <strong>About the Palace:</strong><br>
+          Dowlat Villas Palace is a 100-year-old heritage property — a private residence and heritage homestay of Maharaj Shri Bhagirath Singhji Idar (eldest son of Late Maharaj Shri Umeg Singhji) and his son Rajkumar Saheb Suryavir Singhji Idar.<br><br>
+
+          Maharaj Shri Man Singhji, the second son of H.H. Maharaja Dowlat Singhji, built this property in the 1920s and named it after his father. A part of the palace is now converted into a heritage homestay, managed by his descendants.<br><br>
+
+          <strong>Architecture & Facilities:</strong><br>
+          Dowlat Villas Palace has a unique castle structure shaped like a scorpion — with a head, body, claws, and sting. <br>
+          The interiors include antique furniture, historical artefacts, and vintage paintings that reflect its royal past. <br>
+          The exteriors feature open galleries, colossal pillars, manicured lawns, grounds for parking and sports, and a pet-friendly environment.<br><br>
+
+          Guests can enjoy rooms with antique furnishings and modern amenities, a recreational room, a swimming pool, a seasonal organic kitchen garden, the Idar-Ratna mango orchard, and more. It also serves as a venue for ceremonial events and heritage experiences.<br><br>
+
+          <strong>Location & Access:</strong><br>
+          Dowlat Villas Palace is just an hour’s drive from Ahmedabad and slightly more from Udaipur via NH-8 highway.<br><br>
+
+          <strong>Contact Information:</strong><br>
+          🌐 Website: <a href="http://dowlatvillaspalace.com" target="_blank">dowlatvillaspalace.com</a><br>
+          📧 Email: <a href="mailto:dowlatvillaspalace@gmail.com">dowlatvillaspalace@gmail.com</a><br>
+          📞 Contact: 63558 53389, 98255 00306, 76000 21784
+        `,
+        image: ["./images/Dowlat-Vilas-Palace-1.jpg", "./images/Dowlat-Vilas-Palace-2.jpg", "./images/Dowlat-Vilas-Palace-3.jpg", "./images/Dowlat-Vilas-Palace-4.jpg", "./images/Dowlat-Vilas-Palace-5.jpg", "./images/Dowlat-Vilas-Palace-6.jpg", "./images/Dowlat-Vilas-Palace-7.jpg", "./images/Dowlat-Vilas-Palace-8.jpg"]
+      },
+      fossil: {
+        title: "Balasinor Dinosaur Fossil Park",
+        description: `
+          Located near Himmatnagar, it's one of the world’s largest dinosaur fossil sites with remains from 65 million years ago.<br><br>
+          <strong>About the location:</strong> In the 1980s, paleontologists accidentally came across fossil remains and bones in the village of Rayioli in Balasinor. Since then, the area has seen numerous excavations revealing more than 13 species of dinosaurs that thrived around 65 million years ago.<br><br>
+          The fossil park contains life-sized statues of those giant creatures. One significant discovery is the <em>Rajasaurus Narmadensis</em>, a squat, thick-legged, heavy-bodied carnivorous dinosaur with a crested horn — known as the King of Narmada. This creature belonged to the same family as Tyrannosaurus Rex.<br><br>
+          A visit to the park includes the <strong>Dinosaur Museum</strong>, covering over 25,000 sq. feet with 10 galleries featuring films, fossils, and interactive displays. A special 3D film is also available on Rajasaurus Narmadensis.<br><br>
+          <strong>Ticket Price:</strong><br>
+          Children - ₹30/-<br>
+          Adult - ₹70/-<br>
+          Foreign tourist - ₹400/-<br>
+          Professional Camera - ₹700/-<br>
+          5-D Theater - ₹50/-<br>
+          VR Films - ₹50/-<br><br>
+          <strong>Visiting Hours:</strong><br>
+          Closed every Monday.<br>
+          Closed on 25 June (Saturday) and 26 June (Sunday).<br><br>
+          <strong>Location:</strong><br>
+          Raiyoli, Balasinor.
+        `,
+        image: ["./images/Balasinor-Dinosaur-Fossil-Park-1.jpg", "./images/Balasinor-Dinosaur-Fossil-Park-2.jpg", "./images/Balasinor-Dinosaur-Fossil-Park-3.jpg", "./images/Balasinor-Dinosaur-Fossil-Park-4.jpg", "./images/Balasinor-Dinosaur-Fossil-Park-5.jpg", "./images/Balasinor-Dinosaur-Fossil-Park-6.jpg", "./images/Balasinor-Dinosaur-Fossil-Park-7.jpg"]
+      }
+    };
+
+    function showPlace(key) {
+      const place = placeData[key];
+      const infoDiv = document.getElementById('place-info');
+
+      let imagesHtml = "";
+
+      if (Array.isArray(place.image)) {
+        for (let img of place.image) {
+          imagesHtml += `<img src="${img}" alt="${place.title}">`;
+        }
+      } else {
+        imagesHtml = `<img src="${place.image}" alt="${place.title}">`;
+      }
+
+      infoDiv.innerHTML = `
+        <div class="place-title">${place.title}</div>
+        <p>${place.description}</p>
+        ${imagesHtml}">
+      `;
+    }
+  </script>
+
+</body>
+</html>

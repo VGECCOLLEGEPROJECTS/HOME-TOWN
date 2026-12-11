@@ -1,0 +1,70 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-image: url('./images/home\(dowlat-villas-palace\).jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header styling */
+header {
+    background-color: #0077b6;
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 2em;
+    font-weight: bold;
+}
+header p {
+    font-size: 0.5em;
+    margin-top: 8px;
+}
+
+/* Navigation container */
+.nav-container {
+    background-color: rgba(255, 255, 255, 0.8);
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    border-radius: 12px;
+    padding: 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Individual links as buttons */
+.nav-container a {
+    background-color: white;
+    color: #0077b6;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 1.05em;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+.nav-container a:hover {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+    background-color: #0077b6;
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+}

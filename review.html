@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reviews - My Hometown</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('./images/home(dowlat-villas-palace).jpeg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        header {
+            background-color: #0077b6;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 2em;
+        }
+        header p {
+            font-size: 0.6em;
+            margin-top: 5px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .navbar a {
+            text-decoration: none;
+            background-color: white;
+            color: #0077b6;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .navbar a:hover {
+            background-color: #0077b6;
+            color: white;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        footer {
+            margin-top: 40px;
+            background-color: #0077b6;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="about.html">About</a>
+        <a href="history.html">History</a>
+        <a href="places.html">Places</a>
+        <a href="food.html">Food</a>
+        <a href="culture.html">Culture</a>
+        <a href="transport.html">Transport</a>
+        <a href="map.html">Map</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <header>
+        Reviews of My Hometown
+        <p>Share your experience</p>
+    </header>
+
+    <div class="nav-container">
+        <form id="reviewForm" style="width: 100%; max-width: 600px; background: rgba(255,255,255,0.85); padding: 20px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
+            <label for="name">Your Name:</label><br>
+            <input type="text" id="name" required style="width: 100%; padding: 8px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;"><br>
+
+            <label for="rating">Rating:</label><br>
+            <select id="rating" required style="width: 100%; padding: 8px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;">
+                <option value="">Select</option>
+                <option value="1">⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+            </select><br>
+
+            <label for="comment">Your Comment:</label><br>
+            <textarea id="comment" rows="4" required style="width: 100%; padding: 8px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;"></textarea><br>
+
+            <button type="submit" style="background-color: #0077b6; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">Submit Review</button>
+        </form>
+    </div>
+
+    <div class="nav-container" id="reviewsContainer" style="flex-direction: column; align-items: stretch;">
+        <!-- Reviews will appear here -->
+    </div>
+
+    <footer>
+        &copy; 2025 My Hometown
+    </footer>
+
+    <script>
+        const form = document.getElementById('reviewForm');
+        const container = document.getElementById('reviewsContainer');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const rating = document.getElementById('rating').value;
+            const comment = document.getElementById('comment').value.trim();
+
+            if(name && rating && comment){
+                const reviewDiv = document.createElement('div');
+                reviewDiv.style.background = "white";
+                reviewDiv.style.padding = "15px";
+                reviewDiv.style.borderRadius = "8px";
+                reviewDiv.style.boxShadow = "0 3px 8px rgba(0,0,0,0.2)";
+                reviewDiv.style.marginBottom = "15px";
+
+                reviewDiv.innerHTML = `
+                    <strong>${name}</strong><br>
+                    <div style="color: orange; margin: 5px 0;">${'⭐'.repeat(rating)}</div>
+                    <p>${comment}</p>
+                `;
+                container.prepend(reviewDiv);
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
